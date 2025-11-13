@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Threads - Hoodies, Clothes, Pants & More</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; }
+        .product-card { transition: transform 0.2s; }
+        .product-card:hover { transform: scale(1.05); }
+        .navbar { background-color: #343a40; }
+        .footer { background-color: #343a40; color: white; padding: 20px; text-align: center; }
+        .product-detail img { max-width: 100%; height: auto; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Urban Threads</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Homepage -->
+    <div class="container my-5" id="homepage">
+        <h1 class="text-center mb-4">Welcome to Urban Threads</h1>
+        <p class="text-center mb-5">Discover our collection of hoodies, clothes, pants, and more. Click on any item for details!</p>
+        
+        <div class="row">
+            <!-- Product 1: Hoodie -->
+            <div class="col-md-4 mb-4">
+                <div class="card product-card" onclick="showProduct('hoodie')">
+                    <img src="https://picsum.photos/300/300?random=1" class="card-img-top" alt="Hoodie">
+                    <div class="card-body">
+                        <h5 class="card-title">Classic Hoodie</h5>
+                        <p class="card-text">Comfortable cotton blend, perfect for casual wear.</p>
+                        <p class="text-primary fw-bold">$65</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 2: T-Shirt -->
+            <div class="col-md-4 mb-4">
+                <div class="card product-card" onclick="showProduct('tshirt')">
+                    <img src="https://picsum.photos/300/300?random=2" class="card-img-top" alt="T-Shirt">
+                    <div class="card-body">
+                        <h5 class="card-title">Graphic T-Shirt</h5>
+                        <p class="card-text">Vibrant designs on soft fabric.</p>
+                        <p class="text-primary fw-bold">$35</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 3: Pants -->
+            <div class="col-md-4 mb-4">
+                <div class="card product-card" onclick="showProduct('pants')">
+                    <img src="https://picsum.photos/300/300?random=3" class="card-img-top" alt="Pants">
+                    <div class="card-body">
+                        <h5 class="card-title">Slim Fit Pants</h5>
+                        <p class="card-text">Durable denim for everyday style.</p>
+                        <p class="text-primary fw-bold">$80</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add more products as needed -->
+            <div class="col-md-4 mb-4">
+                <div class="card product-card" onclick="showProduct('jacket')">
+                    <img src="https://picsum.photos/300/300?random=4" class="card-img-top" alt="Jacket">
+                    <div class="card-body">
+                        <h5 class="card-title">Bomber Jacket</h5>
+                        <p class="card-text">Stylish and warm for any season.</p>
+                        <p class="text-primary fw-bold">$95</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card product-card" onclick="showProduct('sweater')">
+                    <img src="https://picsum.photos/300/300?random=5" class="card-img-top" alt="Sweater">
+                    <div class="card-body">
+                        <h5 class="card-title">Wool Sweater</h5>
+                        <p class="card-text">Cozy knit for cooler days.</p>
+                        <p class="text-primary fw-bold">$70</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card product-card" onclick="showProduct('shorts')">
+                    <img src="https://picsum.photos/300/300?random=6" class="card-img-top" alt="Shorts">
+                    <div class="card-body">
+                        <h5 class="card-title">Cargo Shorts</h5>
+                        <p class="card-text">Functional pockets and breathable fabric.</p>
+                        <p class="text-primary fw-bold">$50</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Page (Hidden by default) -->
+    <div class="container my-5 d-none" id="product-detail">
+        <button class="btn btn-secondary mb-3" onclick="showHomepage()">Back to Products</button>
+        <div id="product-content"></div>
+    </div>
+
+    <!-- Footer with Contact -->
+    <footer class="footer" id="contact">
+        <h5>Contact Us</h5>
+        <p>Reach out for orders or inquiries:</p>
+        <p><a href="https://wa.me/1234567890" class="text-white">WhatsApp: +1 (234) 567-8901</a></p>
+        <p><a href="https://instagram.com/urbanthreads" class="text-white">Instagram: @urbanthreads</a></p>
+        <p>&copy; 2023 Urban Threads. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const products = {
+            hoodie: {
+                title: "Classic Hoodie",
+                price: "$65",
+                description: "This hoodie is made from a premium cotton blend for ultimate comfort. It features a kangaroo pocket, adjustable hood, and ribbed cuffs. Available in sizes S-XXL. Machine washable and durable for daily wear.",
+                images: [
+                    "https://picsum.photos/400/400?random=1",
+                    "https://picsum.photos/400/400?random=7",
+                    "https://picsum.photos/400/400?random=8",
+                    "https://picsum.photos/400/400?random=9"
+                ]
+            },
+            tshirt: {
+                title: "Graphic T-Shirt",
+                price: "$35",
+                description: "Soft, breathable fabric with eye-catching graphics. Perfect for layering or standalone. Sizes S-XXL available. Care: Wash in cold water to preserve colors.",
+                images: [
+                    "https://picsum.photos/400/400?random=2",
+                    "https://picsum.photos/400/400?random=10",
+                    "https://picsum.photos/400/400?random=11",
+                    "https://picsum.photos/400/400?random=12"
+                ]
+            },
+            pants: {
+                title: "Slim Fit Pants",
+                price: "$80",
+                description: "High-quality denim pants with a slim fit for a modern look. Features five pockets and reinforced stitching. Available in waist sizes 28-40. Ideal for casual or semi-formal occasions.",
+                images: [
+                    "https://picsum.photos/400/400?random=3",
+                    "https://picsum.photos/400/400?random=13",
+                    "https://picsum.photos/400/400?random=14",
+                    "https://picsum.photos/400/400?random=15"
+                ]
+            },
+            jacket: {
+                title: "Bomber Jacket",
+                price: "$95",
+                description: "Lightweight bomber jacket with a sleek design. Water-resistant and insulated for versatility. Zippered pockets and elastic cuffs. Sizes S-XXL.",
+                images: [
+                    "https://picsum.photos/400/400?random=4",
+                    "https://picsum.photos/400/400?random=16",
+                    "https://picsum.photos/400/400?random=17",
+                    "https://picsum.photos/400/400?random=18"
+                ]
+            },
+            sweater: {
+                title: "Wool Sweater",
+                price: "$70",
+                description: "Warm wool blend sweater with a crew neck. Soft and cozy, perfect for layering. Available in neutral colors. Care: Dry clean recommended.",
+                images: [
+                    "https://picsum.photos/400/400?random=5",
+                    "https://picsum.photos/400/400?random=19",
+                    "https://picsum.photos/400/400?random=20",
+                    "https://picsum.photos/400/400?random=21"
+                ]
+            },
+            shorts: {
+                title: "Cargo Shorts",
+                price: "$50",
+                description: "Durable cargo shorts with multiple pockets for functionality. Breathable fabric for summer wear. Adjustable waist. Sizes 28-40.",
+                images: [
+                    "https://picsum.photos/400/400?random=6",
+                    "https://picsum.photos/400/400?random=22",
+                    "https://picsum.photos/400/400?random=23",
+                    "https://picsum.photos/400/400?random=24"
+                ]
+            }
+        };
+
+        function showProduct(productKey) {
+            const product = products[productKey];
+            const content = `
+                <h2>${product.title}</h2>
+                <p class="text-primary fw-bold fs-4">${product.price}</p>
+                <p>${product.description}</p>
+                <div class="row">
+                    ${product.images.map(img => `<div class="col-md-3 mb-3"><img src="${img}" class="product-detail" alt="${product.title}"></div>`).join('')}
+                </div>
+                <a href="https://wa.me/1234567890?text=Hi, I'm interested in the ${product.title} for ${product.price}." class="btn btn-success">Buy Now via WhatsApp</a>
+            `;
+            document.getElementById('product-content').innerHTML = content;
+            document.getElementById('homepage').classList.add('d-none');
+            document.getElementById('product-detail').classList.remove('d-none');
+        }
+
+        function showHomepage() {
+            document.getElementById('homepage').classList.remove('d-none');
+            document.getElementById('product-detail').classList.add('d-none');
+        }
+    </script>
+</body>
+</html>
